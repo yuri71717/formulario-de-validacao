@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Formulário Básico</title>
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+  <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+</head>
+<body>
+  <div class="container mt-5">
+    <h2 class="mb-4">Entre em contato</h2>
+    <form id="meuForm">
+      <div class="mb-3">
+        <label for="nome" class="form-label">Nome</label>
+        <input type="text" class="form-control" id="nome" name="nome">
+        <small id="erroNome" class="text-danger"></small>
+      </div>
+      <div class="mb-3">
+        <label for="email" class="form-label">E-mail</label>
+        <input type="email" class="form-control" id="email" name="email">
+        <small id="erroEmail" class="text-danger"></small>
+      </div>
+      <div class="mb-3">
+        <label for="mensagem" class="form-label">Mensagem</label>
+        <textarea class="form-control" id="mensagem" name="mensagem"></textarea>
+        <small id="erroMensagem" class="text-danger"></small>
+      </div>
+      <button type="submit" class="btn btn-primary">Enviar</button>
+    </form>
+    <div id="sucesso" class="alert alert-success mt-3" style="display:none;">
+      Mensagem enviada com sucesso!
+    </div>
+  </div>
+
+  <script>
+    $('#meuForm').submit(function(e){
+      e.preventDefault();
+
+      $('#erroNome').text('');
+      $('#erroEmail').text('');
+      $('#erroMensagem').text('');
+      var ok = true;
+
+      if($('#nome').val() == ''){
+        $('#erroNome').text('Preencha o nome');
+        ok = false;
+      }
+      if($('#email').val() == ''){
+        $('#erroEmail').text('Preencha o e-mail');
+        ok = false;
+      }else{
+        // Verifica se email tem @ simples, para iniciantes
+        if($('#email').val().indexOf('@') == -1){
+          $('#erroEmail').text('E-mail inválido');
+          ok = false;
+        }
+      }
+      if($('#mensagem').val() == ''){
+        $('#erroMensagem').text('Preencha a mensagem');
+        ok = false;
+      }
+
+      if(ok){
+        $('#sucesso').show();
+        $('#meuForm')[0].reset();
+        setTimeout(function(){
+          $('#sucesso').fadeOut();
+        }, 3000);
+      }
+    });
+  </script>
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
